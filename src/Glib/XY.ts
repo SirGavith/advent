@@ -540,7 +540,7 @@ export class Array2D<T> {
         return out
     }
 
-    static fromString(a: string, size?: XY) {
+    static fromString(a: string, size?: XY, dotIsUndefined = true) {
         const arr = a.SplitLines()
         if (size === undefined && arr.some(row => row.length !== arr[0].length))
             throw new RangeError('Array must be rectangular')
@@ -548,7 +548,7 @@ export class Array2D<T> {
         const out = new Array2D<string>(size ?? new XY(arr[0].length, arr.length))
         arr.forEach((row, y) => {
             row.forEach((tile, x) => {
-                if (tile !== '.')
+                if (!dotIsUndefined || tile !== '.')
                     out.set(new XY(x, y), tile)
             })
         })

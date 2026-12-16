@@ -1,5 +1,3 @@
-671A
-083A
-582A
-638A
-341A
+Seed: swbchgpd
+Password start: 1267
+Password length: 16
